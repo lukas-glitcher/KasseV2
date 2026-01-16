@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasse</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-left">
+        <img id="app-logo" class="app-logo" src="" alt="Logo" style="display: none;">
+        <h1 class="app-title" id="app-title">Kasse</h1>
+      </div>
+      <div class="header-right">
+        <button class="settings-btn" id="settings-btn" aria-label="Einstellungen">
+          <span class="settings-icon">⚙️</span>
+          <span class="settings-text">Einstellungen</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="products-section">
+        <product-group-selector id="group-selector"></product-group-selector>
+        <product-grid id="product-grid"></product-grid>
+      </div>
+
+      <div class="cart-section">
+        <shopping-cart id="shopping-cart"></shopping-cart>
+      </div>
+    </main>
+
+    <payment-dialog id="payment-dialog"></payment-dialog>
+    <price-input-dialog id="price-input-dialog"></price-input-dialog>
+    <settings-modal id="settings-modal"></settings-modal>
+    <product-form-modal id="product-form-modal"></product-form-modal>
+    <virtual-keyboard id="global-keyboard"></virtual-keyboard>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="components/product-group-selector.js"></script>
+  <script type="module" src="components/product-grid.js"></script>
+  <script type="module" src="components/shopping-cart.js"></script>
+  <script type="module" src="components/virtual-keyboard.js"></script>
+  <script type="module" src="components/product-form-modal.js"></script>
+  <script type="module" src="components/payment-dialog.js"></script>
+  <script type="module" src="components/price-input-dialog.js"></script>
+  <script type="module" src="components/settings-modal.js"></script>
+</body>
+</html>
+

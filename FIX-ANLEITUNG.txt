@@ -1,0 +1,70 @@
+FEHLER: err_dlopen_failed
+==========================
+
+PROBLEM:
+sqlite3 wurde nicht für Raspberry Pi (ARM) kompiliert.
+Native Node.js-Module müssen für die richtige Architektur neu gebaut werden.
+
+LÖSUNG 1: Schneller Fix (empfohlen)
+------------------------------------
+
+    bash fix-sqlite.sh
+
+Dieses Skript:
+- Installiert Build-Tools
+- Entfernt alte node_modules
+- Baut sqlite3 neu für Raspberry Pi
+
+LÖSUNG 2: Komplettes Setup
+---------------------------
+
+    bash setup-complete.sh
+
+Dieses Skript macht alles automatisch:
+- Installiert Node.js (falls nicht vorhanden)
+- Installiert Build-Tools
+- Installiert alle Abhängigkeiten
+- Behebt sqlite3 Problem
+
+LÖSUNG 3: Manueller Fix
+------------------------
+
+1. Build-Tools installieren:
+   sudo apt update
+   sudo apt install -y build-essential python3
+
+2. Alte Installation entfernen:
+   rm -rf node_modules
+   rm -f package-lock.json
+
+3. sqlite3 neu installieren:
+   npm install sqlite3 --build-from-source
+
+   ODER alle Module neu installieren:
+   npm install
+
+4. Falls immer noch Probleme:
+   npm rebuild sqlite3
+
+LÖSUNG 4: Alternative - besser-sqlite3 verwenden
+-------------------------------------------------
+
+Falls sqlite3 weiterhin Probleme macht, können Sie auf
+better-sqlite3 wechseln (schneller und einfacher):
+
+    npm uninstall sqlite3
+    npm install better-sqlite3
+
+Dann müssen Sie backend/db.js anpassen (andere API).
+
+NACH DEM FIX:
+-------------
+
+Starte die Kasse mit:
+    bash start.sh
+
+ODER direkt:
+    node backend/server.js
+
+Die Kasse läuft dann auf: http://localhost:3000
+

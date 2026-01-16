@@ -1,0 +1,23 @@
+[Unit]
+Description=Kassenanwendung V2 - Server und Browser im Kiosk-Modus
+After=network.target graphical.target
+Wants=graphical.target
+
+[Service]
+Type=forking
+User=pi
+WorkingDirectory=/home/pi/KasseV2/raspberry-pi
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/pi/.local/bin"
+Environment="DISPLAY=:0"
+Environment="NODE_ENV=production"
+ExecStart=/home/pi/KasseV2/raspberry-pi/start-with-browser.sh
+Restart=always
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=graphical.target

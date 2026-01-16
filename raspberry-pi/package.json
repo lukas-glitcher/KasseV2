@@ -1,0 +1,24 @@
+{
+  "name": "kassev2-raspberry-pi",
+  "version": "2.0.0-raspberry",
+  "description": "Kassensystem für Raspberry Pi mit Touch-Display - Raspberry Pi Version",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "fix-sqlite": "npm rebuild sqlite3"
+  },
+  "keywords": ["kasse", "pos", "raspberry-pi"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
+

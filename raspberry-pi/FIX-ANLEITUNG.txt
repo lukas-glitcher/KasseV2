@@ -1,0 +1,41 @@
+FEHLER: err_dlopen_failed - LÖSUNG
+===================================
+
+PROBLEM:
+sqlite3 wurde nicht für Raspberry Pi (ARM) kompiliert.
+Native Node.js-Module müssen für die richtige Architektur neu gebaut werden.
+
+SCHNELLSTE LÖSUNG:
+------------------
+
+    bash fix-sqlite.sh
+
+Dieses Skript:
+- Installiert Build-Tools automatisch
+- Entfernt alte, falsch kompilierte Installationen
+- Baut sqlite3 neu für Raspberry Pi (ARM)
+- Kann einige Minuten dauern
+
+ALTERNATIVE LÖSUNGEN:
+---------------------
+
+1. Komplettes Setup:
+   bash setup-complete.sh
+
+2. Manuell:
+   sudo apt install -y build-essential python3
+   npm rebuild sqlite3
+
+3. Neuinstallation:
+   rm -rf node_modules package-lock.json
+   npm install
+
+WARUM PASSIERT DAS?
+-------------------
+
+sqlite3 ist ein natives Node.js-Modul, das für die spezifische
+Architektur kompiliert werden muss. Auf Raspberry Pi (ARM) muss
+es anders kompiliert werden als auf x86/x64 Systemen (Windows).
+
+Die Raspberry Pi Version behebt dieses Problem automatisch.
+

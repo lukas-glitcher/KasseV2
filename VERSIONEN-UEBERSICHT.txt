@@ -1,0 +1,55 @@
+VERSIONEN-ÜBERSICHT
+==================
+
+Dieses Projekt enthält zwei Versionen der Kassenanwendung:
+
+1. WINDOWS VERSION (Hauptverzeichnis)
+   - Für Windows-Entwicklung und -Betrieb
+   - Start mit: start.bat
+   - Funktioniert normal weiter, keine Änderungen
+
+2. RASPBERRY PI VERSION (raspberry-pi/ Ordner)
+   - Speziell für Raspberry Pi optimiert
+   - Behebt sqlite3 Probleme auf ARM-Architektur
+   - Start mit: bash start.sh
+
+BEIDE VERSIONEN FUNKTIONIEREN PARALLEL!
+========================================
+
+Windows Version verwenden:
+--------------------------
+1. Im Hauptverzeichnis bleiben
+2. start.bat doppelklicken oder
+3. npm start im Terminal
+
+Raspberry Pi Version verwenden:
+--------------------------------
+1. In raspberry-pi/ Ordner wechseln
+2. bash setup-complete.sh (erste Installation)
+3. bash start.sh (Kasse starten)
+
+WICHTIG:
+--------
+- Windows Version bleibt unverändert
+- Raspberry Pi Version ist in separatem Ordner
+- Beide können parallel existieren
+- Keine Konflikte zwischen den Versionen
+
+raspberry-pi/ Ordner Struktur:
+-------------------------------
+raspberry-pi/
+├── backend/          (aus Hauptverzeichnis kopiert)
+├── frontend/         (aus Hauptverzeichnis kopiert)
+├── package.json      (Raspberry Pi Version)
+├── setup-complete.sh (Komplettes Setup)
+├── fix-sqlite.sh     (sqlite3 Fix)
+├── start.sh          (Start-Skript)
+├── kasse.service     (Systemd Service)
+└── README.md         (Anleitung)
+
+Die Raspberry Pi Version enthält zusätzlich:
+- Optimierte Start-Skripte für Linux
+- sqlite3 Fix-Funktionen
+- Systemd Service-Konfiguration
+- Spezielle Build-Skripte
+

@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Datenbank
+data/*.sqlite
+data/*.sqlite-journal
+data/*.db
+
+# Uploads (optional - nicht versionieren wenn nicht gewünscht)
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

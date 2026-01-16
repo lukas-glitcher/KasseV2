@@ -1,0 +1,46 @@
+ANLEITUNG: Raspberry Pi Version verwenden
+==========================================
+
+Diese Version ist speziell für Raspberry Pi optimiert und behebt
+bekannte Probleme mit sqlite3 auf ARM-Architektur.
+
+WICHTIG:
+--------
+Die Windows-Version im Hauptverzeichnis bleibt unverändert
+und funktioniert weiterhin normal!
+
+SCHNELLSTART:
+-------------
+
+1. Komplettes Setup (empfohlen für erste Installation):
+   bash setup-complete.sh
+
+2. Kasse starten:
+   bash start.sh
+
+BEI PROBLEMEN:
+--------------
+
+Problem: "err_dlopen_failed" (sqlite3 Fehler)
+Lösung: bash fix-sqlite.sh
+
+Problem: "node nicht gefunden"
+Lösung: sudo apt update && sudo apt install -y nodejs npm
+
+Problem: Build-Tools fehlen
+Lösung: sudo apt install -y build-essential python3
+
+VERWENDUNG:
+-----------
+
+Windows Version: Im Hauptverzeichnis verwenden
+- start.bat verwenden
+- Funktioniert normal weiter
+
+Raspberry Pi Version: In diesem Ordner verwenden
+- bash start.sh verwenden
+- Speziell für Raspberry Pi optimiert
+
+BEIDE VERSIONEN FUNKTIONIEREN PARALLEL!
+========================================
+
